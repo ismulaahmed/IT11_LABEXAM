@@ -1,0 +1,35 @@
+<h2>Simple Chat</h2>
+
+<div id="messages" style="height:300px; overflow-y:scroll; border:1px solid #000"></div>
+
+<input id="msg" placeholder="Type message...">
+<button onclick="sendMsg()">Send</button>
+
+<script>
+function loadMessages() {
+    fetch("server.php", {
+        method: "POST",
+        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+        body: "action=get_messages"
+    })
+    .then(r => r.json())
+    .then(data => {
+        messages.innerHTML = "";
+        data.forEach(m => {
+            messages.innerHTML += `<p><b>${m.username}:</b> ${m.message}</p>`;
+        });
+    });
+}
+
+function sendMsg() {
+    fetch("server.php", {
+        method: "POST",
+        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+        body: "action=send&username=" + localStorage.username + "&message=" + msg.value
+    });
+    msg.value = "";
+    loadMessages();
+}
+
+setInterval(loadMessages, 1000);
+</script>

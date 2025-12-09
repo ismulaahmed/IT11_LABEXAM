@@ -1,0 +1,21 @@
+<h2>Register</h2>
+<form onsubmit="register(); return false;">
+    <input id="user" placeholder="Username">
+    <input id="pass" placeholder="Password">
+    <button>Register</button>
+</form>
+
+<script>
+function register() {
+    fetch("server.php", {
+        method: "POST",
+        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+        body: "action=register&username=" + user.value + "&password=" + pass.value
+    })
+    .then(r => r.text())
+    .then(t => {
+        alert("User Registered!");
+        window.location = "login.html";
+    });
+}
+</script>

@@ -1,0 +1,23 @@
+<h2>Login</h2>
+<form onsubmit="login(); return false;">
+    <input id="user" placeholder="Username">
+    <input id="pass" placeholder="Password">
+    <button>Login</button>
+</form>
+
+<script>
+function login() {
+    fetch("server.php", {
+        method: "POST",
+        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+        body: "action=login&username=" + user.value + "&password=" + pass.value
+    })
+    .then(r => r.text())
+    .then(t => {
+        if (t == "success") {
+            localStorage.username = user.value;
+            window.location = "chat.html";
+        } else alert("Invalid credentials");
+    });
+}
+</script>
